@@ -83,7 +83,7 @@ input[type="text"] {
     $party = $stmt->get_result()->fetch_assoc();
 
     if ($party) {
-        echo "<p>You are in <b>{$party['name']}</b> as <b>{$party['role']}</b>.</p>";
+        echo "<p>You are in <b>".htmlspecialchars($party['name'], ENT_QUOTES, 'UTF-8')."</b> as <b>{$party['role']}</b>.</p>";
 
         // Members
         $members = $conn->prepare("SELECT u.id, u.fullname, pm.role 
@@ -96,7 +96,7 @@ input[type="text"] {
 
         echo "<div class='member-list'><h3>Members</h3><ul>";
         while ($m = $result->fetch_assoc()) {
-            echo "<li><span>{$m['fullname']} ({$m['role']})</span>";
+            echo "<li><span>".htmlspecialchars($m['fullname'], ENT_QUOTES, 'UTF-8')." ({$m['role']})</span>";
 
             // Leader options
             if ($party['role'] === "Leader" && $m['id'] != $user_id) {
@@ -151,7 +151,7 @@ input[type="text"] {
         if ($res) {
             echo "<ul>";
             while ($row=$res->fetch_assoc()) {
-                echo "<li><span>{$row['name']} ({$row['members']} members)</span>
+                echo "<li><span>".htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8')." ({$row['members']} members)</span>
                       <form method='POST' action='party_actions.php'>
                         <input type='hidden' name='party_id' value='{$row['id']}'>
                         <button class='btn-green' type='submit' name='join_party'>Join</button>
@@ -181,7 +181,7 @@ input[type="text"] {
         $rank = 1;
         while($row=$result->fetch_assoc()){
             $medal = $rank === 1 ? "🥇" : ($rank === 2 ? "🥈" : ($rank === 3 ? "🥉" : "#$rank"));
-            echo "<li><span>{$medal} {$row['name']}</span> <span>{$row['members']} members • {$row['total_xp']} XP</span></li>";
+            echo "<li><span>{$medal} ".htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8')."</span> <span>{$row['members']} members • {$row['total_xp']} XP</span></li>";
             $rank++;
         }
         echo "</ul>";
@@ -225,7 +225,7 @@ input[type="text"] {
                 $check->execute();
                 $relation=$check->get_result()->fetch_assoc();
 
-                echo "<li><span>{$u['fullname']}</span>";
+                echo "<li><span>".htmlspecialchars($u['fullname'], ENT_QUOTES, 'UTF-8')."</span>";
 
                 if (!$relation) {
                     echo "<form method='POST' action='party_actions.php'>
